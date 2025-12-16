@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opción para Tani</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f2f6fb;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+    }
+
+    button {
+      padding: 16px;
+      font-size: 17px;
+      border: none;
+      border-radius: 12px;
+      width: 100%;
+      background-color: #4a90e2;
+      color: white;
+    }
+
+    button:disabled {
+      background-color: #b5cbe9;
+    }
+
+    .options {
+      margin-top: 18px;
+      display: none;
+    }
+
+    .option-btn {
+      margin: 12px 0;
+      background-color: #6bbf59;
+    }
+
+    .option-btn:nth-child(2) { background-color: #f5a623; }
+    .option-btn:nth-child(3) { background-color: #7b61ff; }
+
+    #result {
+      margin-top: 22px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <button onclick="mostrarOpciones()">Toca aquí para elegir una opción</button>
+
+  <div class="options" id="options">
+    <button class="option-btn" onclick="elegir(1)">Opción 1</button>
+    <button class="option-btn" onclick="elegir(2)">Opción 2</button>
+    <button class="option-btn" onclick="elegir(3)">Opción 3</button>
+  </div>
+
+  <p id="result"></p>
+</div>
+
+<script>
+  function mostrarOpciones() {
+    document.getElementById('options').style.display = 'block';
+  }
+
+  function elegir(opcion) {
+    let texto = '';
+
+    if (opcion === 1) texto = 'Elegiste la Opción 1: Dinero para Tani.';
+    if (opcion === 2) texto = 'Elegiste la Opción 2: Juguetes para Tani.';
+    if (opcion === 3) texto = 'Elegiste la Opción 3: Tú decides el regalo para Tani.';
+
+    document.getElementById('result').innerText = texto;
+
+    const botones = document.querySelectorAll('button');
+    botones.forEach(b => b.disabled = true);
+  }
+</script>
+
+</body>
+</html>
+
